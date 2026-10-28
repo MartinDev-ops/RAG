@@ -1,0 +1,52 @@
+[
+  {
+    "question": "What is the attendance requirement?",
+    "source": "Pages 9, 11, 12, 15",
+    "answer": "The handbook does not provide a specific attendance requirement. It describes the schedule and availability of live classes, but does not mention any specific number of classes or days that students must attend."
+  },
+  {
+    "question": "How is the final grade calculated?",
+    "source": "Pages 9, 11, 14",
+    "answer": "The final grade is calculated based on the following areas:\n\n1. Final Project (React + Node) - 35%\n2. Assignments - 25%\n3. Coding Challenges - 25%\n4. Multiple-Choice Questions (MCQs) - 15%\n\nThe MCQs are marked on the Zaio platform. The live classes are used to recap what was covered during the week on the LMS and to ensure students complete their work before attending class. The live classes are held every Monday from 9 am to 11 am for the first 12 weeks, and then once a week for the remaining weeks. Students who cannot attend a live class can get assistance from tutors available on standby."
+  },
+  {
+    "question": "What percentage is the final project worth?",
+    "source": "Pages 6, 9, 14",
+    "answer": "Based on the information provided in the handbook excerpts, the final project is worth 35% of the final grade. This is stated directly in the excerpts for the grade breakdown section."
+  },
+  {
+    "question": "When are tutor support hours?",
+    "source": "Pages 8, 11, 20",
+    "answer": "The tutor support hours are every Tuesday from 2 pm to 4 pm and 6 pm to 8 pm, and every Thursday from 10 am to 12 pm and 6 pm to 8 pm."
+  },
+  {
+    "question": "How can I ask a coding question outside a support session?",
+    "source": "Pages 3, 14, 20, 22",
+    "answer": "To ask a coding question outside a support session, you can post your question in the designated Discord channel during the boot camp. The handbook mentions that a tutor will be promptly assigned to assist you in the Discord channel. You can find the Discord invite during the orientation session."
+  },
+  {
+    "question": "What learning management system is used?",
+    "source": "Pages 4, 8, 11, 13",
+    "answer": "The learning management system (LMS) used in this bootcamp is Google Classroom. This is stated explicitly on page 13 of the handbook."
+  },
+  {
+    "question": "What should I do to get access to my calendar?",
+    "source": "Pages 8, 9, 10, 13",
+    "answer": "To get access to your calendar, you should first make an account on www.zaio.io and add the email address you used to create the account on the specified Google sheet. This Google sheet is located at https://docs.google.com/spreadsheets/d/1SUZWT-b18BioOSX5s0sZHtRFws31DHXmQfNmrtw8NaQ/edit?usp=sharing. After creating the account and adding your email address to the sheet, you will be enrolled into the course and your calendar will be created for you. You will see a green 'My schedule' button on the top right of your dashboard when your calendar is ready. Make sure your email address is on the sheet by Tuesday, 31 March 2026, at 4 pm."
+  },
+  {
+    "question": "What is the bootcamp fee?",
+    "source": "Pages 2, 7, 16, 19",
+    "answer": "The bootcamp fee is R 38,950."
+  },
+  {
+    "question": "What should the final portfolio demonstrate?",
+    "source": "Pages 2, 14, 23",
+    "answer": "The final portfolio should demonstrate the participant's skills and expertise in full-stack development, as evidenced by their proficiency in applying skills to real-world scenarios. It should showcase the participant's ability to independently apply course material through hands-on coding, problem-solving, and project-based assignments. Additionally, the portfolio should highlight the participant's problem-solving skills and coding proficiency, as assessed through coding challenges and multiple-choice questions. The final portfolio is a testament to the participant's growth and potential in the tech career."
+  },
+  {
+    "question": "How long is the bootcamp?",
+    "source": "Pages 7, 8, 11, 19",
+    "answer": "The handbook information provided is insufficient as it contains conflicting dates for the duration of the bootcamp. Page 7 states the bootcamp is scheduled for 7 months, while page 8 indicates it is 7.5 months."
+  }
+]

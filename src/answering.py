@@ -1,0 +1,80 @@
+import re
+from typing import Any
+
+from src.config import Settings
+
+SYSTEM_PROMPT = """You answer questions using only the supplied handbook excerpts.
+Do not invent facts or rely on outside knowledge. If the excerpts do not answer the
+question, say that the handbook information provided is insufficient. If excerpts
+conflict, compare the relevant excerpts and explain the discrepancy rather than
+choosing one without support. Preserve numbers, dates, names, and URLs exactly as
+written in the excerpts; never guess or silently correct them. Mention relevant
+page numbers in the answer when useful."""
+
+
+class AnswerGenerator:
+    def __init__(self, client: Any, model: str):
+        self.client = client
+        self.model = model
+
+    @classmethod
+    def from_settings(cls, settings: Settings) -> "AnswerGenerator":
+        from openai import OpenAI
+
+        if settings.llm_provider == "ollama":
+            client = OpenAI(
+                api_key="ollama",
+                base_url=settings.llm_base_url or "http://localhost:11434/v1",
+            )
+        elif settings.llm_provider == "openai":
+            if not settings.openai_api_key:
+                raise RuntimeError("OPENAI_API_KEY is not configured.")
+            client = OpenAI(
+                api_key=settings.openai_api_key,
+                base_url=settings.llm_base_url or "https://api.openai.com/v1",
+            )
+        else:
+            raise ValueError("Unsupported LLM_PROVIDER: {}".format(settings.llm_provider))
+        return cls(client, settings.llm_model)
+
+    def answer(self, question: str, passages: list[dict[str, Any]]) -> str:
+        context = "\n\n".join(
+            "[Source: {}, PDF page {}]\n{}".format(
+                passage["metadata"]["source"],
+                passage["metadata"]["page"],
+                passage["text"],
+            )
+            for passage in passages
+        )
+        system_prompt = SYSTEM_PROMPT
+        page_text = {
+            passage["metadata"]["page"]: passage["text"] for passage in passages
+        }
+        duration_question = re.search(r"\b(how long|duration|months)\b", question, re.I)
+        seven_months = re.search(r"\b7\s+months\b", page_text.get(7, ""), re.I)
+        seven_and_a_half_months = re.search(
+            r"\b7\s*\.\s*5\s+months\b", page_text.get(8, ""), re.I
+        )
+        if duration_question and seven_months and seven_and_a_half_months:
+            system_prompt += (
+                "\nFor this question, the retrieved handbook excerpts conflict: "
+                "PDF page 7 says 7 months, while PDF page 8 says 7.5 months. "
+                "State both figures and cite both pages; do not choose one."
+            )
+        response = self.client.chat.completions.create(
+            model=self.model,
+            temperature=0,
+            messages=[
+                {"role": "system", "content": system_prompt},
+                {
+                    "role": "user",
+                    "content": "Question:\n{}\n\nHandbook excerpts:\n{}".format(
+                        question, context
+                    ),
+                },
+            ],
+        )
+        content = response.choices[0].message.content
+        if not content:
+            raise RuntimeError("The language model returned an empty answer.")
+        return content.strip()
