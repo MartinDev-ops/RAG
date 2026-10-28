@@ -1,6 +1,6 @@
 # Bootcamp Handbook Question-Answering Assistant
 
-## Project overview
+## Project overview.
 
 This project is a Python Retrieval-Augmented Generation (RAG) assistant for the March 2026 Fullstack AI Engineer Bootcamp handbook. A student sends a question to the `POST /ask` API. The application searches handbook passages in a vector database, gives the relevant passages to a language model, and returns an answer with the PDF page references. If the handbook does not contain enough information, the assistant is instructed to say so instead of guessing.
 
