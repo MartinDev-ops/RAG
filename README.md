@@ -94,13 +94,16 @@ pytest
 
 Unit tests use stubs and do not require a live vector database, a model download, or paid LLM requests.
 
-To run ten real handbook questions and print each question, source page(s), and generated answer (requires a configured API key and a running index):
+To run ten real handbook questions and print each question, source page(s), and generated answer, first start Ollama and make sure the configured model is available:
 
 ```bash
+ollama pull qwen2.5:3b
 python -m scripts.run_evaluation
 ```
 
 The evaluation runner saves its question/source/answer results to `test-results.json` in the project root.
+
+The `pytest` tests are automated unit tests: they check individual code behaviors using test doubles and do not call Ollama. The ten-question evaluation is a separate live retrieval-and-generation check. Submit `test-results.json` as evidence that lists each question, source page(s), and answer; the brief asks for those results, not screenshots specifically.
 
 ## Notes
 
