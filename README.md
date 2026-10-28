@@ -1,112 +1,144 @@
-# Bootcamp Handbook RAG Assistant
+# Bootcamp Handbook Question-Answering Assistant
 
-A Python question-answering API that retrieves relevant passages from the March 2026 Fullstack AI Engineer Bootcamp handbook and asks an LLM to answer from those passages. The response includes source PDF page numbers.
+## Project overview
 
-## Project layout
+This project is a Python Retrieval-Augmented Generation (RAG) assistant for the March 2026 Fullstack AI Engineer Bootcamp handbook. A student sends a question to the `POST /ask` API. The application searches handbook passages in a vector database, gives the relevant passages to a language model, and returns an answer with the PDF page references. If the handbook does not contain enough information, the assistant is instructed to say so instead of guessing.
+
+The project is built for the assignment requirements: handbook processing, semantic retrieval, grounded answer generation, a JSON API, automated unit tests, and a ten-question evaluation. The API is prepared for future n8n integration; the brief says the n8n workflow will be covered in the next practical.
+
+## How the RAG application works
+
+1. **Load and extract:** `pypdf` extracts text page by page from the handbook PDF. The extraction step normalizes the handbook's spaced-letter text and retains one-based PDF page numbers.
+2. **Chunk:** Text is split into manageable chunks while keeping page metadata. Chunk IDs are deterministic so rerunning ingestion updates existing records rather than adding duplicates.
+3. **Embed and store:** Chroma uses the configured Sentence Transformers model to embed the handbook chunks and store them persistently.
+4. **Retrieve:** For each question, Chroma embeds the query using the same embedding function and returns the most relevant chunks.
+5. **Generate:** The local Ollama language model receives the question and retrieved text, and is instructed to answer only from the handbook, identify insufficient information, and acknowledge conflicting statements.
+6. **Return:** FastAPI returns a JSON answer and the PDF pages associated with the retrieved passages.
+
+## Project structure
 
 ```text
-data/           Put the handbook PDF here
-src/            PDF ingestion, vector search, answer generation, and API
-tests/          Unit and API tests
-workflows/      Importable n8n workflow
-chroma_db/      Persistent vector index (created by ingestion)
+data/                     Place the course handbook PDF here
+src/
+  api.py                  FastAPI endpoints and request validation
+  answering.py            Grounded LLM answer generation
+  config.py               Environment-based configuration
+  ingestion.py            PDF extraction, chunking, and indexing command
+  service.py              Retrieval and answer service
+  vector_store.py         Persistent Chroma database
+tests/                    Automated unit and API tests
+scripts/run_evaluation.py Ten-question handbook evaluation
+test-results.json         Question, source-page, and answer evidence
+requirements.txt          Python dependencies
+workflows/                Optional example for a later n8n practical
 ```
 
-## Prerequisites
+The handbook PDF and generated Chroma database are kept out of Git. Add the PDF locally as `data/handbook.pdf` before running ingestion. Do not commit credentials, private configuration, or course material unless you have permission to share it.
+
+## Requirements
 
 - Python 3.9 or newer
-- Ollama with the configured local chat model (default: `qwen2.5:3b`)
-- n8n, only if using the workflow integration
+- Ollama installed and running locally
+- The configured Ollama model (`qwen2.5:3b`)
+- The handbook PDF saved as `data/handbook.pdf`
 
-## Setup
+The default setup uses a local model and does not require an OpenAI API key or API credits. ChatGPT Plus is separate from OpenAI API billing; neither is needed for this Ollama configuration.
 
-From the project directory:
+## Set up the project
+
+Run these commands from the repository directory:
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 cp .env.example .env
+ollama pull qwen2.5:3b
 ```
 
-Put the handbook PDF at `data/handbook.pdf` (or configure `HANDBOOK_PATH` in `.env`). The default LLM setup uses Ollama locally and does not require an API key. Install Ollama, then download the model using `ollama pull qwen2.5:3b`. The embedding model is downloaded the first time indexing runs. Do not commit `.env`, API keys, or the private handbook.
+Place the handbook at `data/handbook.pdf`. The embedding model is downloaded automatically the first time the vector store is created. Configuration such as the handbook path, embedding model, chunk size, overlap, and number of retrieved passages can be changed in `.env`.
 
-## Index the handbook
+## Process and index the handbook
 
-Run this after adding or changing the PDF:
+Run this once during setup, and again if the handbook changes:
 
 ```bash
 python -m src.ingestion
 ```
 
-The persistent Chroma index is stored in `chroma_db/`. Re-running ingestion upserts deterministic chunk IDs instead of duplicating existing chunks. PDF page numbers in responses are one-based PDF positions.
+The index is saved in `chroma_db/`. Repeating ingestion uses deterministic chunk IDs to avoid duplicate records. The `page` source values refer to one-based PDF page positions.
 
-## Start the API
+## Start and use the API
+
+Start the local server:
 
 ```bash
 uvicorn src.api:app --reload
 ```
 
-Health check: `GET http://127.0.0.1:8000/health`
+Open the interactive API documentation at <http://127.0.0.1:8000/docs>. The health endpoint is `GET /health`.
 
-Ask a question:
+Send a question to `POST /ask`:
 
 ```bash
 curl -X POST http://127.0.0.1:8000/ask \
   -H 'Content-Type: application/json' \
-  -d '{"question":"How is my final grade calculated?"}'
+  -d '{"question":"How is the final grade calculated?"}'
 ```
 
-Successful responses have this shape:
+Example response:
 
 ```json
 {
-  "answer": "Answer based on the handbook...",
-  "source": "Page 12"
+  "answer": "The handbook-based answer...",
+  "source": "Pages 9, 14"
 }
 ```
 
-If multiple pages support an answer, `source` is formatted as e.g. `"Pages 12, 14"`. If the handbook does not provide relevant information, the answer says so and `source` is `"Not found in the handbook"`. An empty or missing question is rejected with HTTP 422. If required services are unavailable, the API responds with HTTP 503 and does not expose provider details.
+`source` lists the PDF pages returned by retrieval. The answer may identify the page that directly supports the fact. If no passages are found, the API returns an answer indicating that the handbook has no relevant information and sets `source` to `"Not found in the handbook"`.
 
-## n8n readiness
+An empty or missing `question` is rejected with HTTP 422. If the vector database, local model, or another required service is unavailable, the API returns HTTP 503 with a user-safe error message.
 
-The assignment requires the API to be ready for n8n integration; the n8n workflow itself is for the next practical. The API accepts JSON at `POST /ask` and returns JSON with `answer` and `source` fields.
+## Tests and evaluation evidence
 
-## Optional n8n workflow example
+### Automated unit tests
 
-Import `workflows/handbook-ask.json` in n8n. The workflow exposes a POST webhook at `/webhook/handbook-ask`, checks for a non-empty `question`, forwards it to the Python API, and responds with JSON.
-
-The included URL `http://host.docker.internal:8000/ask` works for common local Docker Desktop setups on macOS and Windows. If n8n is installed differently, edit the **Ask Python API** node URL to the API address reachable from the n8n process. Start the API before activating/testing the workflow. Example request:
-
-```bash
-curl -X POST http://localhost:5678/webhook/handbook-ask \
-  -H 'Content-Type: application/json' \
-  -d '{"question":"When are tutor support hours?"}'
-```
-
-Use the n8n test URL while executing a workflow manually; use the production URL after activating it. Do not expose the API or webhook publicly without appropriate access controls.
-
-## Tests
+Run the automated tests with:
 
 ```bash
 pytest
 ```
 
-Unit tests use stubs and do not require a live vector database, a model download, or paid LLM requests.
+The unit tests use test doubles for external services. They check PDF extraction and text normalization, chunk boundaries and metadata, API success and validation errors, retrieval/answer service behavior, source pages, and the LLM prompt. They do not make paid API calls or require Ollama to be running.
 
-To run ten real handbook questions and print each question, source page(s), and generated answer, first start Ollama and make sure the configured model is available:
+### Ten real handbook questions
+
+The assignment rubric separately asks for at least ten meaningful handbook questions, with each question, source page(s), and answer. Run the evaluation with Ollama running and the handbook already indexed:
 
 ```bash
-ollama pull qwen2.5:3b
 python -m scripts.run_evaluation
 ```
 
-The evaluation runner saves its question/source/answer results to `test-results.json` in the project root.
+This sends ten varied questions through retrieval and the local language model, prints the results, and saves them to `test-results.json`. This evaluation is separate from the automated unit tests. The JSON report is the written test evidence; screenshots are not required by the brief unless the instructor asks for them.
 
-The `pytest` tests are automated unit tests: they check individual code behaviors using test doubles and do not call Ollama. The ten-question evaluation is a separate live retrieval-and-generation check. Submit `test-results.json` as evidence that lists each question, source page(s), and answer; the brief asks for those results, not screenshots specifically.
+## Assignment requirements covered
 
-## Notes
+| Requirement | Project implementation |
+|---|---|
+| Load and extract the PDF | `src/ingestion.py` uses `pypdf` and retains page numbers |
+| Split text into chunks | Page-aware chunking with configurable size and overlap |
+| Generate and store embeddings | Sentence Transformers embedding function and persistent Chroma |
+| Embed questions and retrieve relevant chunks | Chroma query through `src/vector_store.py` |
+| Generate answers from handbook context | Local Ollama model with handbook-only instructions |
+| Say when information is unavailable | Retrieval and answer-generation fallback/instructions |
+| `POST /ask` with JSON and source | FastAPI endpoint returns `answer` and `source` |
+| Handle invalid requests | Pydantic validation and safe service errors |
+| Unit tests and ten-question evidence | `tests/` and `test-results.json` |
+| Prepare for n8n | JSON API is ready to call; workflow configuration is for the next practical |
 
-- The handbook is the sole source of factual answers. When retrieved passages do not contain the answer, the assistant should say so rather than guess.
-- The handbook reportedly gives differing programme durations in separate sections. The answer prompt directs the LLM to call out conflicting evidence.
-- The current implementation uses Sentence Transformers embeddings, persistent Chroma storage, FastAPI, and an OpenAI-compatible chat-completions API. Ollama runs the configured model locally. ChatGPT Plus and OpenAI API billing are separate and are not needed for this setup.
+## Notes and limitations
+
+- Answers depend on the quality of PDF text extraction and the passages retrieved. Check the cited handbook pages when using an answer.
+- The handbook gives different programme durations in separate sections. The assistant is instructed to report both statements rather than silently choose one.
+- This is a local demonstration application, not a production service. Do not expose it publicly without adding appropriate security and operational controls.
+- `workflows/handbook-ask.json` is an optional example only; importing or configuring an n8n workflow is not part of this practical's stated deliverables.
