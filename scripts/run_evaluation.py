@@ -15,6 +15,11 @@ QUESTIONS = [
     "What is the bootcamp fee?",
     "What should the final portfolio demonstrate?",
     "How long is the bootcamp?",
+    "What courses does ZAIO offer?",
+    "Does ZAIO provide training in artificial intelligence?",
+    "What is the ZAIO AI Engineer bootcamp?",
+    "Who won the FIFA World Cup in 2010?",
+    "What is the capital of Japan?",
 ]
 
 

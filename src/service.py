@@ -6,10 +6,17 @@ from src.vector_store import HandbookStore
 
 
 class RAGService:
-    def __init__(self, store: HandbookStore, generator: AnswerGenerator, top_k: int):
+    def __init__(
+        self,
+        store: HandbookStore,
+        generator: AnswerGenerator,
+        top_k: int,
+        relevance_threshold: float = 0.65,
+    ):
         self.store = store
         self.generator = generator
         self.top_k = top_k
+        self.relevance_threshold = relevance_threshold
 
     @classmethod
     def from_settings(cls, settings: Settings) -> "RAGService":
@@ -17,17 +24,45 @@ class RAGService:
             store=HandbookStore.from_settings(settings),
             generator=AnswerGenerator.from_settings(settings),
             top_k=settings.top_k,
+            relevance_threshold=settings.relevance_threshold,
         )
 
     def ask(self, question: str) -> dict[str, Any]:
         passages = self.store.search(question, self.top_k)
-        if not passages:
+        relevant = [
+            passage
+            for passage in passages
+            if passage.get("distance") is None
+            or passage["distance"] <= self.relevance_threshold
+        ]
+        if not relevant:
             return {
-                "answer": "The handbook does not contain information relevant to this question.",
-                "source": "Not found in the handbook",
+                "answer": "I could not find that information in the available knowledge base.",
+                "source": None,
             }
-        answer = self.generator.answer(question, passages)
-        pages = sorted({passage["metadata"]["page"] for passage in passages})
-        page_label = "Page" if len(pages) == 1 else "Pages"
-        source = "{} {}".format(page_label, ", ".join(str(page) for page in pages))
+        answer = self.generator.answer(question, relevant)
+
+        handbook_pages = sorted({
+            int(passage["metadata"]["page"])
+            for passage in relevant
+            if passage["metadata"].get("source") == "Student Handbook"
+            and passage["metadata"].get("page")
+        })
+        website_urls = sorted({
+            passage["metadata"]["url"]
+            for passage in relevant
+            if passage["metadata"].get("source") == "Website"
+            and passage["metadata"].get("url")
+        })
+
+        sources = []
+        if handbook_pages:
+            page_label = "Page" if len(handbook_pages) == 1 else "Pages"
+            sources.append(
+                "Student Handbook - {} {}".format(
+                    page_label, ", ".join(str(page) for page in handbook_pages)
+                )
+            )
+        sources.extend(website_urls)
+        source = "; ".join(sources) if sources else None
         return {"answer": answer, "source": source}

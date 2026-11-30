@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import argparse
 import hashlib
 import logging
@@ -18,7 +20,8 @@ class DocumentChunk:
     id: str
     text: str
     source: str
-    page: int
+    page: int | None = None
+    url: str | None = None
 
 
 def extract_pages(pdf_path: Path) -> list[tuple[int, str]]:
@@ -98,7 +101,10 @@ def chunk_pages(
 
 def ingest_pdf(pdf_path: Path, store: HandbookStore, chunk_size: int, overlap: int) -> int:
     pages = extract_pages(pdf_path)
-    chunks = chunk_pages(pages, pdf_path.name, chunk_size, overlap)
+    chunks = chunk_pages(pages, "Student Handbook", chunk_size, overlap)
+    store.delete_source("Student Handbook")
+    store.delete_source(pdf_path.name)
+    store.delete_source("handbook.pdf")
     store.upsert(chunks)
     logger.info("Indexed %d chunks from %s", len(chunks), pdf_path)
     return len(chunks)
@@ -106,14 +112,30 @@ def ingest_pdf(pdf_path: Path, store: HandbookStore, chunk_size: int, overlap: i
 
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
-    parser = argparse.ArgumentParser(description="Index the bootcamp handbook PDF.")
+    parser = argparse.ArgumentParser(description="Index the handbook and ZAIO knowledge sources.")
     parser.add_argument("--pdf", type=Path, help="PDF path (defaults to HANDBOOK_PATH).")
+    parser.add_argument("--skip-pdf", action="store_true", help="Do not index the handbook.")
+    parser.add_argument("--skip-website", action="store_true", help="Do not crawl ZAIO.")
+    parser.add_argument("--website", help="ZAIO start URL (defaults to WEBSITE_URL).")
+    parser.add_argument("--max-pages", type=int, help="Maximum ZAIO pages to crawl.")
     args = parser.parse_args()
     settings = get_settings()
-    pdf_path = args.pdf or settings.handbook_path
     store = HandbookStore.from_settings(settings)
-    count = ingest_pdf(pdf_path, store, settings.chunk_size, settings.chunk_overlap)
-    print("Indexed {} handbook chunks.".format(count))
+    total = 0
+    if not args.skip_pdf:
+        pdf_path = args.pdf or settings.handbook_path
+        total += ingest_pdf(pdf_path, store, settings.chunk_size, settings.chunk_overlap)
+    if not args.skip_website:
+        from src.website_ingestion import ingest_website
+
+        total += ingest_website(
+            store=store,
+            start_url=args.website or settings.website_url,
+            max_pages=args.max_pages or settings.website_max_pages,
+            chunk_size=settings.chunk_size,
+            overlap=settings.chunk_overlap,
+        )
+    print("Indexed {} knowledge-base chunks.".format(total))
 
 
 if __name__ == "__main__":

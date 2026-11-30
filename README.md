@@ -1,19 +1,19 @@
-# Bootcamp Handbook Question-Answering Assistant
+# Two-Source RAG Assistant
 
 ## Project overview
 
-This project is a Python Retrieval-Augmented Generation (RAG) assistant for the March 2026 Fullstack AI Engineer Bootcamp handbook. A student sends a question to the `POST /ask` API. The application searches handbook passages in a vector database, gives the relevant passages to a language model, and returns an answer with the PDF page references. If the handbook does not contain enough information, the assistant is instructed to say so instead of guessing.
+This project is a Python Retrieval-Augmented Generation (RAG) assistant for the March 2026 Fullstack AI Engineer Bootcamp handbook and the ZAIO website. A student sends a question to `POST /ask`; the application searches both sources in one ChromaDB database and returns a grounded answer with a PDF page or website URL. Unsupported questions receive the exact not-found response.
 
-The project is built for the assignment requirements: handbook processing, semantic retrieval, grounded answer generation, a JSON API, automated unit tests, and a ten-question evaluation. The API is prepared for future n8n integration; the brief says the n8n workflow will be covered in the next practical.
+The project includes handbook processing, ZAIO website crawling, semantic retrieval, grounded answer generation, a JSON API, automated tests, evaluation evidence, and an n8n workflow.
 
 ## How the RAG application works
 
-1. **Load and extract:** `pypdf` extracts text page by page from the handbook PDF. The extraction step normalizes the handbook's spaced-letter text and retains one-based PDF page numbers.
-2. **Chunk:** Text is split into manageable chunks while keeping page metadata. Chunk IDs are deterministic so rerunning ingestion updates existing records rather than adding duplicates.
-3. **Embed and store:** Chroma uses the configured Sentence Transformers model to embed the handbook chunks and store them persistently.
-4. **Retrieve:** For each question, Chroma embeds the query using the same embedding function and returns the most relevant chunks.
-5. **Generate:** The local Ollama language model receives the question and retrieved text, and is instructed to answer only from the handbook, identify insufficient information, and acknowledge conflicting statements.
-6. **Return:** FastAPI returns a JSON answer and the PDF pages associated with the retrieved passages.
+1. **Load and extract:** `pypdf` extracts the handbook page by page; the website crawler retrieves relevant ZAIO pages.
+2. **Clean and chunk:** Website navigation and boilerplate are removed, and both sources are split into overlapping chunks.
+3. **Embed and store:** Sentence Transformers embeddings and source metadata are stored in one persistent Chroma collection.
+4. **Retrieve:** The question embedding searches across both sources and rejects passages above the relevance threshold.
+5. **Generate:** Ollama receives only relevant context and is instructed not to use outside knowledge.
+6. **Return:** FastAPI returns the answer and `Student Handbook - Page N`, a ZAIO URL, or `null` for unsupported questions.
 
 ## Project structure
 
@@ -23,21 +23,22 @@ src/
   api.py                  FastAPI endpoints and request validation
   answering.py            Grounded LLM answer generation
   config.py               Environment-based configuration
-  ingestion.py            PDF extraction, chunking, and indexing command
+  ingestion.py            PDF extraction and combined indexing command
+  website_ingestion.py    ZAIO crawling, cleaning, and chunking
   service.py              Retrieval and answer service
   vector_store.py         Persistent Chroma database
 tests/                    Automated unit and API tests
-scripts/run_evaluation.py Ten-question handbook evaluation
+scripts/run_evaluation.py Handbook, ZAIO, and unsupported-question evaluation
 test-results.json         Question, source-page, and answer evidence
 requirements.txt          Python dependencies
-workflows/                Optional example for a later n8n practical
+workflows/                n8n workflow for POST /ask
 ```
 
 The handbook PDF and generated Chroma database are kept out of Git. Add the PDF locally as `data/handbook.pdf` before running ingestion. Do not commit credentials, private configuration, or course material unless you have permission to share it.
 
 ## Requirements
 
-- Python 3.9 or newer
+- Python 3.9 or newer.
 - Ollama installed and running locally
 - The configured Ollama model (`qwen2.5:3b`)
 - The handbook PDF saved as `data/handbook.pdf`
@@ -58,7 +59,7 @@ ollama pull qwen2.5:3b
 
 Place the handbook at `data/handbook.pdf`. The embedding model is downloaded automatically the first time the vector store is created. Configuration such as the handbook path, embedding model, chunk size, overlap, and number of retrieved passages can be changed in `.env`.
 
-## Process and index the handbook
+## Process and index both knowledge sources
 
 Run this once during setup, and again if the handbook changes:
 
@@ -66,7 +67,15 @@ Run this once during setup, and again if the handbook changes:
 python -m src.ingestion
 ```
 
-The index is saved in `chroma_db/`. Repeating ingestion uses deterministic chunk IDs to avoid duplicate records. The `page` source values refer to one-based PDF page positions.
+Useful options:
+
+```bash
+python -m src.ingestion --skip-pdf
+python -m src.ingestion --skip-website
+python -m src.ingestion --pdf data/handbook.pdf --max-pages 30
+```
+
+The index is saved in `chroma_db/`. Repeating ingestion replaces the chunks for each source and avoids stale source records.
 
 ## Start and use the API
 
@@ -91,11 +100,18 @@ Example response:
 ```json
 {
   "answer": "The handbook-based answer...",
-  "source": "Pages 9, 14"
+  "source": "Student Handbook - Pages 9, 14"
 }
 ```
 
-`source` lists the PDF pages returned by retrieval. The answer may identify the page that directly supports the fact. If no passages are found, the API returns an answer indicating that the handbook has no relevant information and sets `source` to `"Not found in the handbook"`.
+ZAIO results use the supporting page URL. If no relevant passage is found, the API returns:
+
+```json
+{
+  "answer": "I could not find that information in the available knowledge base.",
+  "source": null
+}
+```
 
 An empty or missing `question` is rejected with HTTP 422. If the vector database, local model, or another required service is unavailable, the API returns HTTP 503 with a user-safe error message.
 
@@ -109,9 +125,9 @@ Run the automated tests with:
 pytest
 ```
 
-The unit tests use test doubles for external services. They check PDF extraction and text normalization, chunk boundaries and metadata, API success and validation errors, retrieval/answer service behavior, source pages, and the LLM prompt. They do not make paid API calls or require Ollama to be running.
+The unit tests use test doubles for external services. They check PDF extraction, text normalization, website cleaning, chunk metadata, API validation, cross-source retrieval, unsupported questions, source attribution, and LLM prompts. They do not make paid API calls or require Ollama to be running.
 
-### Ten real handbook questions
+### Real handbook and ZAIO questions
 
 The assignment rubric separately asks for at least ten meaningful handbook questions, with each question, source page(s), and answer. Run the evaluation with Ollama running and the handbook already indexed:
 
@@ -119,26 +135,27 @@ The assignment rubric separately asks for at least ten meaningful handbook quest
 python -m scripts.run_evaluation
 ```
 
-This sends ten varied questions through retrieval and the local language model, prints the results, and saves them to `test-results.json`. This evaluation is separate from the automated unit tests. The JSON report is the written test evidence; screenshots are not required by the brief unless the instructor asks for them.
+This sends handbook, ZAIO, and unsupported questions through retrieval and the local language model, prints the results, and saves them to `test-results.json`. This evaluation is separate from the automated unit tests.
 
 ## Assignment requirements covered
 
 | Requirement | Project implementation |
 |---|---|
 | Load and extract the PDF | `src/ingestion.py` uses `pypdf` and retains page numbers |
-| Split text into chunks | Page-aware chunking with configurable size and overlap |
-| Generate and store embeddings | Sentence Transformers embedding function and persistent Chroma |
-| Embed questions and retrieve relevant chunks | Chroma query through `src/vector_store.py` |
-| Generate answers from handbook context | Local Ollama model with handbook-only instructions |
+| Crawl and clean the ZAIO website | `src/website_ingestion.py` removes boilerplate and traverses internal ZAIO pages |
+| Split both sources into chunks | Page-aware and URL-aware chunking with configurable size and overlap |
+| Generate and store embeddings | Sentence Transformers and one persistent Chroma collection |
+| Retrieve across both sources | Chroma query through `src/vector_store.py` |
+| Generate grounded answers | Local Ollama model receives only relevant retrieved context |
 | Say when information is unavailable | Retrieval and answer-generation fallback/instructions |
 | `POST /ask` with JSON and source | FastAPI endpoint returns `answer` and `source` |
 | Handle invalid requests | Pydantic validation and safe service errors |
-| Unit tests and ten-question evidence | `tests/` and `test-results.json` |
-| Prepare for n8n | JSON API is ready to call; workflow configuration is for the next practical |
+| Unit tests and evaluation evidence | `tests/` and `test-results.json` |
+| Prepare for n8n | Import `workflows/handbook-ask.json` and set the API URL |
 
 ## Notes and limitations
 
 - Answers depend on the quality of PDF text extraction and the passages retrieved. Check the cited handbook pages when using an answer.
 - The handbook gives different programme durations in separate sections. The assistant is instructed to report both statements rather than silently choose one.
 - This is a local demonstration application, not a production service. Do not expose it publicly without adding appropriate security and operational controls.
-- `workflows/handbook-ask.json` is an optional example only; importing or configuring an n8n workflow is not part of this practical's stated deliverables.
+- Import `workflows/handbook-ask.json` into n8n. It accepts `{"question":"..."}` on its webhook, calls `POST /ask`, and returns `answer` and `source`.

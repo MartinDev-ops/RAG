@@ -28,7 +28,7 @@ def get_service() -> RAGService:
 
 
 def create_app(service: Any = None) -> FastAPI:
-    app = FastAPI(title="Bootcamp Handbook RAG API", version="1.0.0")
+    app = FastAPI(title="Two-Source RAG Assistant API", version="2.0.0")
 
     @app.get("/health")
     def health() -> dict[str, str]:
@@ -40,7 +40,7 @@ def create_app(service: Any = None) -> FastAPI:
             assistant = service if service is not None else get_service()
             return assistant.ask(request.question)
         except Exception as exc:
-            logger.exception("Handbook question failed")
+            logger.exception("RAG question failed")
             raise HTTPException(
                 status_code=503,
                 detail="The handbook assistant is temporarily unavailable.",

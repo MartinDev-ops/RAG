@@ -1,52 +1,77 @@
 [
   {
     "question": "What is the attendance requirement?",
-    "source": "Pages 9, 11, 12, 15",
-    "answer": "The handbook does not provide a specific attendance requirement. It describes the schedule and availability of live classes, but does not mention any specific number of classes or days that students must attend."
+    "source": "https://www.zaio.io/open-days-and-events/",
+    "answer": "I could not find that information in the available knowledge base."
   },
   {
     "question": "How is the final grade calculated?",
-    "source": "Pages 9, 11, 14",
-    "answer": "The final grade is calculated based on the following areas:\n\n1. Final Project (React + Node) - 35%\n2. Assignments - 25%\n3. Coding Challenges - 25%\n4. Multiple-Choice Questions (MCQs) - 15%\n\nThe MCQs are marked on the Zaio platform. The live classes are used to recap what was covered during the week on the LMS and to ensure students complete their work before attending class. The live classes are held every Monday from 9 am to 11 am for the first 12 weeks, and then once a week for the remaining weeks. Students who cannot attend a live class can get assistance from tutors available on standby."
+    "source": "Student Handbook - Pages 9, 14",
+    "answer": "The final grade is calculated based on the following areas:\n- Final Project (React + Node) (35%): This project evaluates the participants' ability to apply their skills to real-world scenarios using React and Node for full-stack development.\n- Assignments (25%): These tasks assess the participants' ability to independently apply the concepts learned throughout the BootCamp, including hands-on coding, problem-solving, and project-based assignments.\n- Coding Challenges (25%): These challenges assess the participants' problem-solving skills and coding proficiency, covering various topics and encouraging critical thinking and efficient code writing.\n- Multiple-Choice Questions (MCQs) (15%): This area evaluates your dedication and ability to meet deadlines consistently, which is important for the assessment and placement processes.\nThe percentages provided for each area add up to 100%, indicating that the final grade is a weighted average of these four components."
   },
   {
     "question": "What percentage is the final project worth?",
-    "source": "Pages 6, 9, 14",
-    "answer": "Based on the information provided in the handbook excerpts, the final project is worth 35% of the final grade. This is stated directly in the excerpts for the grade breakdown section."
+    "source": "Student Handbook - Page 14; https://www.zaio.io/programmes/fullstack-web-development-bootcamp/",
+    "answer": "I could not find that information in the available knowledge base."
   },
   {
     "question": "When are tutor support hours?",
-    "source": "Pages 8, 11, 20",
+    "source": "Student Handbook - Pages 8, 11, 20",
     "answer": "The tutor support hours are every Tuesday from 2 pm to 4 pm and 6 pm to 8 pm, and every Thursday from 10 am to 12 pm and 6 pm to 8 pm."
   },
   {
     "question": "How can I ask a coding question outside a support session?",
-    "source": "Pages 3, 14, 20, 22",
-    "answer": "To ask a coding question outside a support session, you can post your question in the designated Discord channel during the boot camp. The handbook mentions that a tutor will be promptly assigned to assist you in the Discord channel. You can find the Discord invite during the orientation session."
+    "source": null,
+    "answer": "I could not find that information in the available knowledge base."
   },
   {
     "question": "What learning management system is used?",
-    "source": "Pages 4, 8, 11, 13",
-    "answer": "The learning management system (LMS) used in this bootcamp is Google Classroom. This is stated explicitly on page 13 of the handbook."
+    "source": "Student Handbook - Pages 8, 13; https://www.zaio.io/programmes/data-science-bootcamp/; https://www.zaio.io/programmes/digital-marketing-bootcamp/",
+    "answer": "Based on the provided excerpts, the Learning Management System (LMS) used for the Digital Marketing Bootcamp is Google Classroom."
   },
   {
     "question": "What should I do to get access to my calendar?",
-    "source": "Pages 8, 9, 10, 13",
-    "answer": "To get access to your calendar, you should first make an account on www.zaio.io and add the email address you used to create the account on the specified Google sheet. This Google sheet is located at https://docs.google.com/spreadsheets/d/1SUZWT-b18BioOSX5s0sZHtRFws31DHXmQfNmrtw8NaQ/edit?usp=sharing. After creating the account and adding your email address to the sheet, you will be enrolled into the course and your calendar will be created for you. You will see a green 'My schedule' button on the top right of your dashboard when your calendar is ready. Make sure your email address is on the sheet by Tuesday, 31 March 2026, at 4 pm."
+    "source": "Student Handbook - Pages 8, 10",
+    "answer": "I could not find that information in the available knowledge base."
   },
   {
     "question": "What is the bootcamp fee?",
-    "source": "Pages 2, 7, 16, 19",
-    "answer": "The bootcamp fee is R 38,950."
+    "source": "https://www.zaio.io/programmes/cloud-devops-engineering-bootcamp/; https://www.zaio.io/programmes/cybersecurity-bootcamp/; https://www.zaio.io/programmes/data-science-bootcamp/; https://www.zaio.io/programmes/fullstack-ai-engineer-bootcamp/",
+    "answer": "The bootcamp fee for the Fullstack AI Engineer program is R42,950."
   },
   {
     "question": "What should the final portfolio demonstrate?",
-    "source": "Pages 2, 14, 23",
-    "answer": "The final portfolio should demonstrate the participant's skills and expertise in full-stack development, as evidenced by their proficiency in applying skills to real-world scenarios. It should showcase the participant's ability to independently apply course material through hands-on coding, problem-solving, and project-based assignments. Additionally, the portfolio should highlight the participant's problem-solving skills and coding proficiency, as assessed through coding challenges and multiple-choice questions. The final portfolio is a testament to the participant's growth and potential in the tech career."
+    "source": "Student Handbook - Pages 2, 23; https://www.zaio.io/programmes/fullstack-web-development-bootcamp/",
+    "answer": "The final portfolio should demonstrate your skills and potential in tech, as well as your growth and expertise. It should showcase your ability to create a live site, a functioning API, and a database you designed. Your portfolio should be a testament to your skills and potential, and it will be your strongest asset when entering the job market for the first time."
   },
   {
     "question": "How long is the bootcamp?",
-    "source": "Pages 7, 8, 11, 19",
-    "answer": "The handbook information provided is insufficient as it contains conflicting dates for the duration of the bootcamp. Page 7 states the bootcamp is scheduled for 7 months, while page 8 indicates it is 7.5 months."
+    "source": "Student Handbook - Pages 7, 19; https://www.zaio.io/compare/; https://www.zaio.io/programmes/fullstack-ai-engineer-bootcamp/",
+    "answer": "The bootcamp is scheduled to run for 7 months."
+  },
+  {
+    "question": "What courses does ZAIO offer?",
+    "source": "https://www.zaio.io/about/; https://www.zaio.io/for-corporate/; https://www.zaio.io/programmes/software-developer-occupational-certificate/",
+    "answer": "ZAIO offers a variety of courses including Occupational Certificates and bootcamps. Specifically, they provide a Software Developer Occupational Certificate program that is a QCTO-accredited Occupational Certificate. The program is taught over two years online and in live classes, covering both theoretical and practical modules. Students can finance their tuition through Manati. The qualification is registered on the NQF at Level 5 (SAQA ID 118707) and is issued by the QCTO after the national EISA exam."
+  },
+  {
+    "question": "Does ZAIO provide training in artificial intelligence?",
+    "source": "https://www.zaio.io/for-corporate/; https://www.zaio.io/programmes/ai-software-developer-occupational-certificate/; https://www.zaio.io/programmes/fullstack-ai-engineer-bootcamp/; https://www.zaio.io/programmes/software-developer-occupational-certificate/",
+    "answer": "Based on the information provided in the excerpts, ZAIO does not provide training in artificial intelligence. The excerpts mention that ZAIO offers bootcamps and certificates related to AI and ML, but they do not provide training in AI itself. The excerpts focus on the bootcamps and certificates that teach how to build AI-powered web applications and the skills needed for AI engineers, but they do not indicate any direct training in AI."
+  },
+  {
+    "question": "What is the ZAIO AI Engineer bootcamp?",
+    "source": "Student Handbook - Pages 1, 4; https://www.zaio.io/programmes/fullstack-ai-engineer-bootcamp/; https://www.zaio.io/programmes/fullstack-web-development-bootcamp/",
+    "answer": "The ZAIO AI Engineer bootcamp is a project-based program that teaches the full stack version of an AI engineer job. It focuses on building web applications with AI features integrated. The bootcamp does not guarantee a job after completion, but it provides a portfolio, interview preparation, and introductions to employers. Students are expected to master programming fundamentals, build real-world projects, collaborate effectively, and receive career support."
+  },
+  {
+    "question": "Who won the FIFA World Cup in 2010?",
+    "source": null,
+    "answer": "I could not find that information in the available knowledge base."
+  },
+  {
+    "question": "What is the capital of Japan?",
+    "source": null,
+    "answer": "I could not find that information in the available knowledge base."
   }
 ]

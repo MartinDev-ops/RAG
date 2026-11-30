@@ -36,7 +36,7 @@ def test_answer_generator_sends_question_and_source_passages_to_model():
     assert answer == "Answer with a page citation."
     user_message = completions.request["messages"][1]["content"]
     assert "What does the handbook say?" in user_message
-    assert "PDF page 8" in user_message
+    assert "Student Handbook - Page 8" in user_message
     assert "The handbook excerpt." in user_message
 
 

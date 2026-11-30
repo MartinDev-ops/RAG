@@ -21,6 +21,9 @@ class Settings:
     top_k: int
     chunk_size: int
     chunk_overlap: int
+    website_url: str = "https://www.zaio.io"
+    website_max_pages: int = 30
+    relevance_threshold: float = 0.65
 
 
 def get_settings() -> Settings:
@@ -38,4 +41,7 @@ def get_settings() -> Settings:
         top_k=max(1, int(os.getenv("TOP_K", "4"))),
         chunk_size=max(100, int(os.getenv("CHUNK_SIZE", "1200"))),
         chunk_overlap=max(0, int(os.getenv("CHUNK_OVERLAP", "150"))),
+        website_url=os.getenv("WEBSITE_URL", "https://www.zaio.io"),
+        website_max_pages=max(1, int(os.getenv("WEBSITE_MAX_PAGES", "30"))),
+        relevance_threshold=float(os.getenv("RELEVANCE_THRESHOLD", "0.65")),
     )

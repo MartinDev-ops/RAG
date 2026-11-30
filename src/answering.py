@@ -3,13 +3,13 @@ from typing import Any
 
 from src.config import Settings
 
-SYSTEM_PROMPT = """You answer questions using only the supplied handbook excerpts.
+SYSTEM_PROMPT = """You answer questions using only the supplied knowledge-base excerpts.
 Do not invent facts or rely on outside knowledge. If the excerpts do not answer the
-question, say that the handbook information provided is insufficient. If excerpts
-conflict, compare the relevant excerpts and explain the discrepancy rather than
-choosing one without support. Preserve numbers, dates, names, and URLs exactly as
-written in the excerpts; never guess or silently correct them. Mention relevant
-page numbers in the answer when useful."""
+question, respond exactly with:
+"I could not find that information in the available knowledge base."
+If excerpts conflict, compare the relevant excerpts and explain the discrepancy rather
+than choosing one without support. Preserve numbers, dates, names, and URLs exactly
+as written in the excerpts; never guess or silently correct them."""
 
 
 class AnswerGenerator:
@@ -38,14 +38,15 @@ class AnswerGenerator:
         return cls(client, settings.llm_model)
 
     def answer(self, question: str, passages: list[dict[str, Any]]) -> str:
-        context = "\n\n".join(
-            "[Source: {}, PDF page {}]\n{}".format(
-                passage["metadata"]["source"],
-                passage["metadata"]["page"],
-                passage["text"],
-            )
-            for passage in passages
-        )
+        context_parts = []
+        for passage in passages:
+            metadata = passage["metadata"]
+            if metadata.get("source") == "Website":
+                label = "Website - {}".format(metadata.get("url", ""))
+            else:
+                label = "Student Handbook - Page {}".format(metadata.get("page", ""))
+            context_parts.append("[Source: {}]\n{}".format(label, passage["text"]))
+        context = "\n\n".join(context_parts)
         system_prompt = SYSTEM_PROMPT
         page_text = {
             passage["metadata"]["page"]: passage["text"] for passage in passages

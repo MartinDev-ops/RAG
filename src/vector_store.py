@@ -36,9 +36,22 @@ class HandbookStore:
             ids=[chunk.id for chunk in chunks],
             documents=[chunk.text for chunk in chunks],
             metadatas=[
-                {"source": chunk.source, "page": chunk.page} for chunk in chunks
+                {
+                    "source": chunk.source,
+                    "page": chunk.page if chunk.page is not None else 0,
+                    "url": chunk.url or "",
+                }
+                for chunk in chunks
             ],
         )
+
+    def delete_source(self, source: str) -> None:
+        if not hasattr(self.collection, "get") or not hasattr(self.collection, "delete"):
+            return
+        existing = self.collection.get(where={"source": source}, include=[])
+        ids = existing.get("ids", [])
+        if ids:
+            self.collection.delete(ids=ids)
 
     def search(self, question: str, top_k: int) -> list[dict[str, Any]]:
         result = self.collection.query(
