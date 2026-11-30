@@ -1,6 +1,6 @@
 from typing import Any
 
-from src.answering import AnswerGenerator
+from src.answering import NOT_FOUND_ANSWER, AnswerGenerator
 from src.config import Settings
 from src.vector_store import HandbookStore
 
@@ -37,10 +37,12 @@ class RAGService:
         ]
         if not relevant:
             return {
-                "answer": "I could not find that information in the available knowledge base.",
+                "answer": NOT_FOUND_ANSWER,
                 "source": None,
             }
         answer = self.generator.answer(question, relevant)
+        if answer.strip() == NOT_FOUND_ANSWER:
+            return {"answer": NOT_FOUND_ANSWER, "source": None}
 
         handbook_pages = sorted({
             int(passage["metadata"]["page"])

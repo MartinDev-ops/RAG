@@ -127,9 +127,9 @@ pytest
 
 The unit tests use test doubles for external services. They check PDF extraction, text normalization, website cleaning, chunk metadata, API validation, cross-source retrieval, unsupported questions, source attribution, and LLM prompts. They do not make paid API calls or require Ollama to be running.
 
-### Real handbook and ZAIO questions
+### Ten-question evaluation
 
-The assignment rubric separately asks for at least ten meaningful handbook questions, with each question, source page(s), and answer. Run the evaluation with Ollama running and the handbook already indexed:
+The evaluation covers handbook questions, ZAIO website questions, and questions that neither source can answer. Each result records the question, retrieved source, and generated answer. Run it with Ollama running and both sources indexed:
 
 ```bash
 python -m scripts.run_evaluation

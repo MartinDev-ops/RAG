@@ -5,19 +5,14 @@ from src.config import ROOT_DIR, get_settings
 from src.service import RAGService
 
 QUESTIONS = [
-    "What is the attendance requirement?",
     "How is the final grade calculated?",
-    "What percentage is the final project worth?",
     "When are tutor support hours?",
-    "How can I ask a coding question outside a support session?",
-    "What learning management system is used?",
-    "What should I do to get access to my calendar?",
-    "What is the bootcamp fee?",
-    "What should the final portfolio demonstrate?",
-    "How long is the bootcamp?",
+    "Which platform is named as the main LMS in the handbook?",
+    "What resources are shared on Google Classroom?",
+    "What does the handbook say about the bootcamp duration?",
     "What courses does ZAIO offer?",
-    "Does ZAIO provide training in artificial intelligence?",
-    "What is the ZAIO AI Engineer bootcamp?",
+    "What does ZAIO's Software Developer Occupational Certificate cover?",
+    "What do students build in the Fullstack AI Engineer bootcamp?",
     "Who won the FIFA World Cup in 2010?",
     "What is the capital of Japan?",
 ]

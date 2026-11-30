@@ -1,68 +1,43 @@
 [
   {
-    "question": "What is the attendance requirement?",
-    "source": "https://www.zaio.io/open-days-and-events/",
-    "answer": "I could not find that information in the available knowledge base."
-  },
-  {
     "question": "How is the final grade calculated?",
     "source": "Student Handbook - Pages 9, 14",
-    "answer": "The final grade is calculated based on the following areas:\n- Final Project (React + Node) (35%): This project evaluates the participants' ability to apply their skills to real-world scenarios using React and Node for full-stack development.\n- Assignments (25%): These tasks assess the participants' ability to independently apply the concepts learned throughout the BootCamp, including hands-on coding, problem-solving, and project-based assignments.\n- Coding Challenges (25%): These challenges assess the participants' problem-solving skills and coding proficiency, covering various topics and encouraging critical thinking and efficient code writing.\n- Multiple-Choice Questions (MCQs) (15%): This area evaluates your dedication and ability to meet deadlines consistently, which is important for the assessment and placement processes.\nThe percentages provided for each area add up to 100%, indicating that the final grade is a weighted average of these four components."
-  },
-  {
-    "question": "What percentage is the final project worth?",
-    "source": "Student Handbook - Page 14; https://www.zaio.io/programmes/fullstack-web-development-bootcamp/",
-    "answer": "I could not find that information in the available knowledge base."
+    "answer": "The final grade is calculated based on the following areas:\n- Final Project (35%): Based on proficiency in full-stack development using React and Node.\n- Assignments (25%): Based on the ability to independently apply course material.\n- Coding Challenges (25%): Based on problem-solving skills and coding proficiency.\n- Multiple-Choice Questions (MCQs) (15%): Based on dedication and consistent deadline meeting."
   },
   {
     "question": "When are tutor support hours?",
     "source": "Student Handbook - Pages 8, 11, 20",
-    "answer": "The tutor support hours are every Tuesday from 2 pm to 4 pm and 6 pm to 8 pm, and every Thursday from 10 am to 12 pm and 6 pm to 8 pm."
+    "answer": "Tutors will host support hours every:\n- Tuesdays 2 pm to 4 pm and 6 pm to 8 pm\n- Thursdays 10 am to 12 pm and 6 pm to 8 pm"
   },
   {
-    "question": "How can I ask a coding question outside a support session?",
-    "source": null,
-    "answer": "I could not find that information in the available knowledge base."
+    "question": "Which platform is named as the main LMS in the handbook?",
+    "source": "Student Handbook - Page 13",
+    "answer": "Google Classroom"
   },
   {
-    "question": "What learning management system is used?",
-    "source": "Student Handbook - Pages 8, 13; https://www.zaio.io/programmes/data-science-bootcamp/; https://www.zaio.io/programmes/digital-marketing-bootcamp/",
-    "answer": "Based on the provided excerpts, the Learning Management System (LMS) used for the Digital Marketing Bootcamp is Google Classroom."
+    "question": "What resources are shared on Google Classroom?",
+    "source": "Student Handbook - Page 13",
+    "answer": "Google Classroom is used as the main Learning Management System (LMS) to post recorded lectures. Assignments are shared on Google Classroom and must be submitted there. They will be marked by the allocated Tutor. Students will be added to Google Classroom after the orientation meeting, and they will join the class using an invitation link sent to their email address."
   },
   {
-    "question": "What should I do to get access to my calendar?",
-    "source": "Student Handbook - Pages 8, 10",
-    "answer": "I could not find that information in the available knowledge base."
-  },
-  {
-    "question": "What is the bootcamp fee?",
-    "source": "https://www.zaio.io/programmes/cloud-devops-engineering-bootcamp/; https://www.zaio.io/programmes/cybersecurity-bootcamp/; https://www.zaio.io/programmes/data-science-bootcamp/; https://www.zaio.io/programmes/fullstack-ai-engineer-bootcamp/",
-    "answer": "The bootcamp fee for the Fullstack AI Engineer program is R42,950."
-  },
-  {
-    "question": "What should the final portfolio demonstrate?",
-    "source": "Student Handbook - Pages 2, 23; https://www.zaio.io/programmes/fullstack-web-development-bootcamp/",
-    "answer": "The final portfolio should demonstrate your skills and potential in tech, as well as your growth and expertise. It should showcase your ability to create a live site, a functioning API, and a database you designed. Your portfolio should be a testament to your skills and potential, and it will be your strongest asset when entering the job market for the first time."
-  },
-  {
-    "question": "How long is the bootcamp?",
-    "source": "Student Handbook - Pages 7, 19; https://www.zaio.io/compare/; https://www.zaio.io/programmes/fullstack-ai-engineer-bootcamp/",
-    "answer": "The bootcamp is scheduled to run for 7 months."
+    "question": "What does the handbook say about the bootcamp duration?",
+    "source": "Student Handbook - Pages 7, 8, 11; https://www.zaio.io/compare/",
+    "answer": "PDF page 7 states the bootcamp is scheduled to run for 7 months, while PDF page 8 indicates it will take 7.5 months."
   },
   {
     "question": "What courses does ZAIO offer?",
     "source": "https://www.zaio.io/about/; https://www.zaio.io/for-corporate/; https://www.zaio.io/programmes/software-developer-occupational-certificate/",
-    "answer": "ZAIO offers a variety of courses including Occupational Certificates and bootcamps. Specifically, they provide a Software Developer Occupational Certificate program that is a QCTO-accredited Occupational Certificate. The program is taught over two years online and in live classes, covering both theoretical and practical modules. Students can finance their tuition through Manati. The qualification is registered on the NQF at Level 5 (SAQA ID 118707) and is issued by the QCTO after the national EISA exam."
+    "answer": "ZAIO offers Occupational Certificates and bootcamps, not degrees. The courses include a software developer occupational certificate that is the QCTO's Occupational Certificate: Software Developer, taught over two years online and live. The qualification is registered on the NQF at Level 5 and issued by the QCTO after the national EISA exam. The courses cover 25 knowledge modules, 20 practical skill modules, and 4 work experience modules. The qualification is designed to be production-ready from day one, with the addition of 23 Zaio-exclusive modules."
   },
   {
-    "question": "Does ZAIO provide training in artificial intelligence?",
-    "source": "https://www.zaio.io/for-corporate/; https://www.zaio.io/programmes/ai-software-developer-occupational-certificate/; https://www.zaio.io/programmes/fullstack-ai-engineer-bootcamp/; https://www.zaio.io/programmes/software-developer-occupational-certificate/",
-    "answer": "Based on the information provided in the excerpts, ZAIO does not provide training in artificial intelligence. The excerpts mention that ZAIO offers bootcamps and certificates related to AI and ML, but they do not provide training in AI itself. The excerpts focus on the bootcamps and certificates that teach how to build AI-powered web applications and the skills needed for AI engineers, but they do not indicate any direct training in AI."
+    "question": "What does ZAIO's Software Developer Occupational Certificate cover?",
+    "source": "https://www.zaio.io/accreditation/; https://www.zaio.io/programmes/business-development-officer-occupational-certificate/; https://www.zaio.io/programmes/software-developer-occupational-certificate/",
+    "answer": "ZAIO's Software Developer Occupational Certificate covers 220 credits and 49 modules. It includes the full national curriculum, as well as 23 modules of its own, such as Python, React, Node.js, SQL, system design, and AI-assisted development. The certificate is registered on the NQF at Level 5 (SAQA ID 118707) and issued by the QCTO after the national EISA exam."
   },
   {
-    "question": "What is the ZAIO AI Engineer bootcamp?",
-    "source": "Student Handbook - Pages 1, 4; https://www.zaio.io/programmes/fullstack-ai-engineer-bootcamp/; https://www.zaio.io/programmes/fullstack-web-development-bootcamp/",
-    "answer": "The ZAIO AI Engineer bootcamp is a project-based program that teaches the full stack version of an AI engineer job. It focuses on building web applications with AI features integrated. The bootcamp does not guarantee a job after completion, but it provides a portfolio, interview preparation, and introductions to employers. Students are expected to master programming fundamentals, build real-world projects, collaborate effectively, and receive career support."
+    "question": "What do students build in the Fullstack AI Engineer bootcamp?",
+    "source": "Student Handbook - Pages 1, 4, 8; https://www.zaio.io/programmes/fullstack-ai-engineer-bootcamp/",
+    "answer": "Students in the Fullstack AI Engineer bootcamp build real-world agentic projects. They gain hands-on experience by working on projects that simulate real industry scenarios, allowing them to showcase their abilities to potential employers. The bootcamp is project-based, and the portfolio of the applications built is the assessment."
   },
   {
     "question": "Who won the FIFA World Cup in 2010?",

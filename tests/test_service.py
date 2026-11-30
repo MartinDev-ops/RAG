@@ -112,3 +112,26 @@ def test_service_refuses_passages_above_relevance_threshold():
         "answer": "I could not find that information in the available knowledge base.",
         "source": None,
     }
+
+
+def test_service_returns_null_source_when_generator_refuses():
+    class RelevantStore:
+        def search(self, question, top_k):
+            return [
+                {
+                    "text": "An excerpt that does not answer the question.",
+                    "metadata": {"source": "Student Handbook", "page": 7},
+                    "distance": 0.1,
+                }
+            ]
+
+    class RefusingGenerator:
+        def answer(self, question, passages):
+            return "  I could not find that information in the available knowledge base.  "
+
+    service = RAGService(RelevantStore(), RefusingGenerator(), top_k=1)
+
+    assert service.ask("What is the capital of Japan?") == {
+        "answer": "I could not find that information in the available knowledge base.",
+        "source": None,
+    }
