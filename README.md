@@ -1,6 +1,6 @@
 # Two-Source RAG Assistant
 
-## Project overview
+## Project overview.
 
 This project is a Python Retrieval-Augmented Generation (RAG) assistant for the March 2026 Fullstack AI Engineer Bootcamp handbook and the ZAIO website. A student sends a question to `POST /ask`; the application searches both sources in one ChromaDB database and returns a grounded answer with a PDF page or website URL. Unsupported questions receive the exact not-found response.
 
